@@ -6,6 +6,7 @@
 
 package org.openmarkov.io.xmlbif;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import org.jdom2.Element;
@@ -15,7 +16,11 @@ import org.openmarkov.core.io.format.annotation.FormatType;
 import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.VariableType;
+import org.openmarkov.core.model.network.potential.PotentialRole;
+import org.openmarkov.core.model.network.potential.TablePotential;
+import org.openmarkov.core.model.network.potential.plugin.PotentialManager;
 import org.openmarkov.io.probmodel.PGMXReader;
+import org.openmarkov.io.probmodel.strings.XMLTags;
 import org.openmarkov.io.xmlbif.strings.XMLBIFTags;
 
 /**
@@ -29,6 +34,11 @@ import org.openmarkov.io.xmlbif.strings.XMLBIFTags;
 public class XMLBIFReader extends PGMXReader {
 
     @Override
+	protected Element getRootPotentials(Element root) {
+		return root;
+	}
+
+	@Override
 	public ProbNetInfo loadProbNetInfo(Element root, String netName) throws ParserException {
     	ProbNet probNet;
     	
@@ -60,9 +70,25 @@ public class XMLBIFReader extends PGMXReader {
 	}
 
 	@Override
+	protected List<Element> getPotentialsElements(Element xmlPotentialsRoot) {
+		
+		return xmlPotentialsRoot.getChildren(XMLBIFTags.DEFINITION.toString());
+	}
+
+	@Override
+	protected PotentialRole getPotentialRole(Element xmlPotential) {
+		return PotentialRole.CONDITIONAL_PROBABILITY;
+	}
+
+	@Override
 	protected void getNetworkAdvancedInformation(Element xMLProbNet, ProbNet probNet, String netName,
 			Map<String, ProbNet> classes) throws ParserException {
 		
+	}
+
+	@Override
+	protected String getStringXMLPotentialType(Element xmlPotential) {
+		return PotentialManager.getPotentialName(TablePotential.class);
 	}
 
 	@Override
@@ -70,14 +96,35 @@ public class XMLBIFReader extends PGMXReader {
 		// TODO
 	}
 
-	@Override
-	protected void getPotentials(Element root, ProbNet probNet) throws ParserException {
-		// TODO
-	}
-
+	
 	@Override
 	protected VariableType getXMLVariableType(Element variableElement) {
 		return VariableType.FINITE_STATES;
+	}
+
+	@Override
+	protected Element getXMLRootPotentialVariables(Element xmlPotential) {
+		return xmlPotential;
+	}
+
+	@Override
+	protected List<Element> getPotentialVariablesElements(Element xmlRootVariables) {
+		ArrayList<Element> elements;
+		
+		elements = new ArrayList<>();
+		elements.add(xmlRootVariables.getChild(XMLBIFTags.FOR.toString()));
+		elements.addAll(xmlRootVariables.getChildren(XMLBIFTags.GIVEN.toString()));
+		return elements;
+	}
+
+	@Override
+	protected String getPotentialVariableName(Element element) {
+		return element.getText();
+	}
+
+	@Override
+	protected Element getXMLRootTable(Element xmlPotential) {
+		return xmlPotential.getChild(XMLBIFTags.TABLE.toString());
 	}
 
 	/* (non-Javadoc)
