@@ -20,7 +20,6 @@ import org.openmarkov.core.model.network.potential.PotentialRole;
 import org.openmarkov.core.model.network.potential.TablePotential;
 import org.openmarkov.core.model.network.potential.plugin.PotentialManager;
 import org.openmarkov.io.probmodel.PGMXReader;
-import org.openmarkov.io.probmodel.strings.XMLTags;
 import org.openmarkov.io.xmlbif.strings.XMLBIFTags;
 
 /**
