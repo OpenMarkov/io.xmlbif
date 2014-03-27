@@ -22,13 +22,6 @@ import org.openmarkov.core.model.network.potential.plugin.PotentialManager;
 import org.openmarkov.io.probmodel.PGMXReader;
 import org.openmarkov.io.xmlbif.strings.XMLBIFTags;
 
-/**
- * @author mluque
- */
-/**
- * @author manolo
- *
- */
 @FormatType(name = "XMLBIFReader", extension = "xml", description = "Weka", role = "Reader")
 public class XMLBIFReader extends PGMXReader {
 
@@ -47,7 +40,6 @@ public class XMLBIFReader extends PGMXReader {
 
     @Override
 	protected String getStringTagNetwork() {
-		// TODO Auto-generated method stub
 		return XMLBIFTags.NETWORK.toString();
 	}
 
@@ -155,13 +147,5 @@ public class XMLBIFReader extends PGMXReader {
 	protected String getStateName(Element stateElement) {
 		return stateElement.getText();
 	}
-	
-	
-
-	/*@Override
-	protected void loadVariableAdvancedInformation(Element variableElement, ProbNet probNet,
-			VariableType variableType, NodeType nodeType, String variableName) throws ParserException {
-		// TODO 
-	}*/
 
  }
