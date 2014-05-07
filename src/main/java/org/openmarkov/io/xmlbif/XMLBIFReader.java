@@ -50,7 +50,7 @@ public class XMLBIFReader extends PGMXReader {
 
 
 	@Override
-	protected Element getRootContainsVariables(Element rootNetwork) {
+	protected Element getXMLVariables(Element rootNetwork) {
 		return rootNetwork;
 	}
 
@@ -94,22 +94,20 @@ public class XMLBIFReader extends PGMXReader {
 	}
 
 	@Override
-	protected Element getXMLRootPotentialVariables(Element xmlPotential) {
+	protected Element getXMLPotentialVariables(Element xmlPotential) {
 		return xmlPotential;
 	}
 
 	@Override
-	protected List<Element> getPotentialVariablesElements(Element xmlRootVariables) {
-		ArrayList<Element> elements;
-		
-		elements = new ArrayList<>();
+	protected List<Element> getXMLChildren(Element xmlRootVariables) {
+		List<Element> elements = new ArrayList<>();
 		elements.add(xmlRootVariables.getChild(XMLBIFTags.FOR.toString()));
 		elements.addAll(xmlRootVariables.getChildren(XMLBIFTags.GIVEN.toString()));
 		return elements;
 	}
 
 	@Override
-	protected String getPotentialVariableName(Element element) {
+	protected String getElementName(Element element) {
 		return element.getText();
 	}
 
