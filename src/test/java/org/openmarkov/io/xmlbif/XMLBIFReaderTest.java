@@ -6,7 +6,7 @@ import java.io.File;
 import java.net.URL;
 import org.junit.Before;
 import org.junit.Test;
-import org.openmarkov.core.model.network.NetsFactory;
+import org.openmarkov.core.model.network.factory.BNFactory;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.ProbNetTest;
 import org.openmarkov.io.xmlbif.XMLBIFReader;
@@ -33,7 +33,7 @@ public class XMLBIFReaderTest {
 				String pathAndName = rootPath + networkTestName;
 				probNet1 = reader.loadProbNet(pathAndName).getProbNet ();
 				assertNotNull(probNet1);
-				ProbNetTest.compareNetworks(probNet1,NetsFactory.createBN_XY("class","Symptom",0.34375,0.75,0.681818181818));
+				ProbNetTest.compareNetworks(probNet1,BNFactory.createBN_XY("class","Symptom",0.34375,0.75,0.681818181818));
 				
 			} catch (Exception e) {
 				fail("Exception: " + e.getLocalizedMessage());
