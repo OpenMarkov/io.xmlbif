@@ -20,6 +20,7 @@ import org.openmarkov.core.model.network.potential.PotentialRole;
 import org.openmarkov.core.model.network.potential.TablePotential;
 import org.openmarkov.core.model.network.potential.plugin.PotentialManager;
 import org.openmarkov.io.probmodel.PGMXReader;
+import org.openmarkov.io.probmodel.exception.PGMXParserException;
 import org.openmarkov.io.xmlbif.strings.XMLBIFTags;
 
 @FormatType(name = "XMLBIFReader", extension = "xml", description = "Weka", role = "Reader")
@@ -31,7 +32,7 @@ public class XMLBIFReader extends PGMXReader {
 	}
 
 	@Override
-	public ProbNetInfo loadProbNetInfo(Element root, String netName) throws ParserException {
+	public ProbNetInfo loadProbNetInfo(Element root, String netName) throws PGMXParserException {
     	ProbNet probNet;
     	
     	probNet = getProbNet(root, netName);
@@ -44,7 +45,7 @@ public class XMLBIFReader extends PGMXReader {
 	}
 
     @Override
-	protected ProbNet initializeProbNet(Element xMLProbNet, String netName) throws ParserException {
+	protected ProbNet initializeProbNet(Element xMLProbNet, String netName) throws PGMXParserException {
     	return new ProbNet();
 	}
 
@@ -73,7 +74,7 @@ public class XMLBIFReader extends PGMXReader {
 
 	@Override
 	protected void getNetworkAdvancedInformation(Element xMLProbNet, ProbNet probNet, String netName,
-			Map<String, ProbNet> classes) throws ParserException {
+			Map<String, ProbNet> classes) throws PGMXParserException {
 		
 	}
 
@@ -83,7 +84,7 @@ public class XMLBIFReader extends PGMXReader {
 	}
 
 	@Override
-	protected void getLinks(Element root, ProbNet probNet) throws ParserException {
+	protected void getLinks(Element root, ProbNet probNet) throws PGMXParserException {
 		// TODO
 	}
 
