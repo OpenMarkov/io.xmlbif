@@ -31,7 +31,7 @@ public class XMLBIFReaderTest {
 			ProbNet probNet1;
 			try {
 				String pathAndName = rootPath + networkTestName;
-				probNet1 = reader.loadProbNet(pathAndName).getProbNet ();
+				probNet1 = reader.loadProbNet(pathAndName);
 				assertNotNull(probNet1);
 				ProbNetTest.compareNetworks(probNet1,BNFactory.createBN_XY("class","Symptom",0.34375,0.75,0.681818181818));
 				
