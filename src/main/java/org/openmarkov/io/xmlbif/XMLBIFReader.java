@@ -16,8 +16,8 @@ import org.openmarkov.core.model.network.VariableType;
 import org.openmarkov.core.model.network.potential.PotentialRole;
 import org.openmarkov.core.model.network.potential.TablePotential;
 import org.openmarkov.core.model.network.potential.plugin.PotentialManager;
-import org.openmarkov.io.probmodel.reader.PGMXReader;
 import org.openmarkov.io.probmodel.exception.PGMXParserException;
+import org.openmarkov.io.probmodel.reader.PGMXReader_0_2;
 import org.openmarkov.io.xmlbif.strings.XMLBIFTags;
 
 import java.util.ArrayList;
@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.Map;
 
 @FormatType(name = "XMLBIFReader", version = "", extension = "xml", description = "Weka", role = "Reader")
-public class XMLBIFReader extends PGMXReader {
+public class XMLBIFReader extends PGMXReader_0_2 {
 
     @Override
 	protected Element getRootPotentials(Element root) {
@@ -123,7 +123,7 @@ public class XMLBIFReader extends PGMXReader {
 	}
 
 	/* (non-Javadoc)
-	 * @see org.openmarkov.io.probmodel.PGMXReader#getXMLNodeType(org.jdom2.Element)
+	 * @see org.openmarkov.io.probmodel.PGMXReader_0_2#getXMLNodeType(org.jdom2.Element)
 	 * In this moment we only consider chance variables (TYPE="nature"). However, the format specification also includes
 	 * decision and utility nodes.
 	 */
