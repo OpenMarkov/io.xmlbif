@@ -17,6 +17,6 @@ public enum XMLBIFTags {
 	DEFINITION,
 	FOR,
 	GIVEN,
-	TABLE;
+	TABLE
 
 }
