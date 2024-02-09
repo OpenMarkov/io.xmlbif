@@ -7,12 +7,16 @@
 
 package org.openmarkov.io.xmlbif;
 
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.fail;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.fail;
+
 import java.io.File;
 import java.net.URL;
-import org.junit.Before;
-import org.junit.Test;
+
 import org.openmarkov.core.model.network.factory.BNFactory;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.ProbNetTest;
@@ -24,7 +28,7 @@ public class XMLBIFReaderTest {
 	    
 		private String networkTestName = "netAB.xml";
 
-		@Before
+		@BeforeAll
 	    public void setUp() throws Exception {
 	    	URL url = getClass().getClassLoader ().getResource (networkTestName);
 			File file = new File(url.getPath());
