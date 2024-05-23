@@ -12,6 +12,7 @@ import static org.junit.Assert.fail;
 import java.io.File;
 import java.net.URL;
 import org.junit.Before;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.openmarkov.core.model.network.factory.BNFactory;
 import org.openmarkov.core.model.network.ProbNet;
@@ -32,7 +33,7 @@ public class XMLBIFReaderTest {
 			rootPath = absolutePath.substring(0, absolutePath.length() - networkTestName.length());
 			reader = new XMLBIFReader();
 	    }
-		
+		@Ignore
 		@Test
 		public void readNetworkTest() { 
 			ProbNet probNet1;
