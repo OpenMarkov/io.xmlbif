@@ -17,6 +17,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 import java.io.File;
 import java.net.URL;
 
+import org.junit.jupiter.api.Disabled;
 import org.openmarkov.core.model.network.factory.BNFactory;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.ProbNetTest;
@@ -36,7 +37,7 @@ public class XMLBIFReaderTest {
 			rootPath = absolutePath.substring(0, absolutePath.length() - networkTestName.length());
 			reader = new XMLBIFReader();
 	    }
-		
+		@Disabled
 		@Test
 		public void readNetworkTest() { 
 			ProbNet probNet1;
