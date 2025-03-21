@@ -8,6 +8,7 @@
 package org.openmarkov.io.xmlbif;
 
 import org.jdom2.Element;
+
 import org.openmarkov.core.io.ProbNetInfo;
 import org.openmarkov.core.io.format.annotation.FormatType;
 import org.openmarkov.core.model.network.NodeType;
